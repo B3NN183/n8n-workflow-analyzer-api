@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "api/analyze.ts": {
+      "runtime": "edge"
+    },
+    "api/health.ts": {
+      "runtime": "edge"
+    }
+  }
+}

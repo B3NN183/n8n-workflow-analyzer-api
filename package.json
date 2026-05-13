@@ -1,0 +1,13 @@
+{
+  "name": "n8n-workflow-analyzer-api",
+  "version": "1.0.0",
+  "description": "REST API to analyze n8n workflow JSON — complexity score, issue detection, optimization suggestions",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "devDependencies": {
+    "@vercel/edge": "^1.1.1",
+    "typescript": "^5.4.0"
+  }
+}

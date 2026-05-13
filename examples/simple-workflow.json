@@ -1,0 +1,64 @@
+{
+  "name": "Lead Notification Workflow",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": { "path": "lead", "responseMode": "lastNode" },
+      "position": [250, 300]
+    },
+    {
+      "id": "2",
+      "name": "Check Lead Quality",
+      "type": "n8n-nodes-base.if",
+      "parameters": {},
+      "position": [450, 300]
+    },
+    {
+      "id": "3",
+      "name": "Fetch CRM Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": { "url": "https://api.crm.example.com/leads" },
+      "continueOnFail": true,
+      "position": [650, 200]
+    },
+    {
+      "id": "4",
+      "name": "Send Slack Alert",
+      "type": "n8n-nodes-base.slack",
+      "parameters": {},
+      "credentials": { "slackApi": { "id": "1", "name": "Slack account" } },
+      "position": [850, 200]
+    },
+    {
+      "id": "5",
+      "name": "Log to Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "parameters": {},
+      "credentials": { "airtableTokenApi": { "id": "2", "name": "Airtable" } },
+      "position": [850, 400]
+    },
+    {
+      "id": "6",
+      "name": "Orphan Node",
+      "type": "n8n-nodes-base.set",
+      "parameters": {},
+      "position": [250, 500]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "Check Lead Quality", "type": "main", "index": 0 }]]
+    },
+    "Check Lead Quality": {
+      "main": [
+        [{ "node": "Fetch CRM Data", "type": "main", "index": 0 }],
+        [{ "node": "Log to Airtable", "type": "main", "index": 0 }]
+      ]
+    },
+    "Fetch CRM Data": {
+      "main": [[{ "node": "Send Slack Alert", "type": "main", "index": 0 }]]
+    }
+  }
+}
